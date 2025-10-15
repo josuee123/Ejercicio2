@@ -60,4 +60,18 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+
+group :development, :test do
+  # Esto ya debería estar:
+  # gem "debug", platforms: %i[ mri
+  #...
+  
+  # AÑADE ESTO:
+  gem 'rspec-rails'
+end
+
+group :test do
+  # AÑADE ESTO:
+  gem 'shoulda-matchers' 
+end
 end

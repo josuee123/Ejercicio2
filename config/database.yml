@@ -13,13 +13,13 @@ default: &default
   adapter: mysql2
   encoding: utf8mb4
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  username: root
-  password:
-  socket: /var/run/mysqld/mysqld.sock
+  username: debian # <--- CORREGIDO: Usamos el usuario que creaste
+  password: ruby1  # <--- CORREGIDO: Usamos la contraseña que creaste
+  socket: /var/run/mysqld/mysqld.sock # Esto está bien si usas MariaDB
 
 development:
   <<: *default
-  database: estudiante_app_development
+  database: Datos_estudiante # <--- CORREGIDO: El nombre que pide el ejercicio
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".

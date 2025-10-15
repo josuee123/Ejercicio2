@@ -1,10 +1,73 @@
 /*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
+ * app/assets/stylesheets/application.css
+ * This manifest is compiled into application.css by Rails/Propshaft.
+ * Global styles for EstudianteApp. Keep this file small and import other
+ * stylesheet partials when the app grows.
  */
+
+/* Estilo para los campos de entrada */
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #007bff; /* Azul */
+}
+
+/* Inputs: responsive but with a comfortable max width */
+input[type="text"], input[type="email"], input[type="password"], textarea, select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+}
+
+/* Mensajes de error de validación */
+.field_with_errors input, .field_with_errors textarea, .field_with_errors select {
+  border: 2px solid red;
+}
+
+#error_explanation {
+  color: #721c24;
+  background-color: #f8d7da;
+  padding: 10px;
+  border: 1px solid #f5c6cb;
+  margin-bottom: 20px;
+  border-radius: 5px;
+}
+
+/* Estilos para el botón de envío */
+input[type="submit"], button[type="submit"] {
+  background-color: #28a745; /* Verde */
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color .15s ease, transform .08s ease;
+}
+
+input[type="submit"]:hover, button[type="submit"]:hover {
+  background-color: #218838;
+  transform: translateY(-1px);
+}
+
+/* Enfoque para accesibilidad */
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus,
+textarea:focus, select:focus {
+  outline: none;
+  border-color: #80bdff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+/* Media query opcional: ajustar el max-width en pantallas pequeñas */
+@media (max-width: 480px) {
+  input[type="text"], input[type="email"], input[type="password"], textarea, select {
+    max-width: 100%;
+  }
+}
+
+/* Considera mover estilos más específicos a archivos parciales bajo app/assets/stylesheets/
+   para mayor mantenibilidad. */
